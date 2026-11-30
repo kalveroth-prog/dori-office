@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>돌이 오피스 · Dori Office</title>
+<meta name="description" content="미러스톤 AI 비서 '돌이'의 운영 현황판 — 채널·루틴·체크를 한 화면에서.">
+<meta name="theme-color" content="#F6F1E8">
+<meta name="color-scheme" content="light">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="돌이 오피스">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ㅁ</span>
+        <div class="brand-text">
+          <h1>돌이 오피스</h1>
+          <p>미러스톤 AI 비서</p>
+        </div>
+      </div>
+
+      <button class="live" id="refreshBtn" type="button" aria-label="현황 새로고침" title="현황 새로고침">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="txt">LIVE</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="date" id="liveDate">—</span>
+        <svg class="re" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="hero" aria-label="돌이 근황">
+      <figure class="hero-img">
+        <img src="./img/banner.jpg" alt="따뜻한 책상 앞 노트북을 보며 일하는 하늘색 돌이 캐릭터" width="1400" height="788" fetchpriority="high">
+      </figure>
+      <p class="bubble" id="bubble">현황을 불러오는 중…</p>
+    </section>
+
+    <!-- 홈 -->
+    <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="summary" id="summary"></div>
+
+      <div class="sec">
+        <h2>채널 현황 <span class="count" id="channelCount">5</span></h2>
+        <span class="meta" id="updatedAt">업데이트 —</span>
+      </div>
+      <div id="channels" class="channels"></div>
+
+      <div class="tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16v-5"/><path d="M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <p><b>status.json</b>만 갱신하면 이 화면이 자동으로 바뀝니다.<br>홈 화면에 추가하면 앱처럼 열립니다.</p>
+      </div>
+    </section>
+
+    <!-- 일정·루틴 -->
+    <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <div class="prog" id="prog"></div>
+      <div class="sec"><h2>오늘 루틴 <span class="count" id="routineCount">0</span></h2><span class="meta" id="todayLabel"></span></div>
+      <div class="tl" id="routines"></div>
+
+      <div class="sec"><h2>내일 · 12월 1일</h2><span class="meta">예정</span></div>
+      <div id="upcoming"></div>
+    </section>
+
+    <!-- 체크 -->
+    <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+      <div class="sec"><h2>확인 · 참고 <span class="count" id="checkCount">0</span></h2><span class="meta">민감정보 제외</span></div>
+      <div id="checks" class="checks"></div>
+    </section>
+
+    <p class="foot">
+      <span class="foot-m">ㅁ</span> 돌이 오피스 · 마지막 업데이트 <span id="footUpdated">—</span>
+    </p>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <button class="tab" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-target="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="panel-plan" data-target="plan" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.5 14h2M13.5 14h2M8.5 17.5h2"/></svg>
+      <span>일정·루틴</span>
+    </button>
+    <button class="tab" id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check" data-target="check" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M8.7 13.2l2 2 4.2-4.4"/></svg>
+      <span>체크</span>
+    </button>
+  </nav>
+
+</div>
+
+<noscript>이 화면은 JavaScript가 필요합니다. 현황 데이터는 같은 저장소의 status.json에 있습니다.</noscript>
+<script src="./app.js"></script>
+</body>
+</html>
