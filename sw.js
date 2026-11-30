@@ -1,12 +1,12 @@
 /* 돌이 오피스 — 오프라인 캐시
    status.json·페이지는 네트워크 우선(항상 최신), 이미지·아이콘은 캐시 우선. */
 
-var CACHE = "dori-office-v3";
+var CACHE = "dori-office-v4";
 var SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=3",
+  "./app.js?v=3",
   "./manifest.json",
   "./img/banner.jpg",
   "./img/icon-192.png",
