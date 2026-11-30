@@ -239,7 +239,7 @@ button{font:inherit;color:inherit}
   display:flex;align-items:baseline;gap:2px;
 }
 .metric .v small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
-.metric .s{margin-top:5px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.metric .s{margin-top:5px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .metric .ic{
   position:absolute;top:11px;right:11px;
   width:15px;height:15px;
