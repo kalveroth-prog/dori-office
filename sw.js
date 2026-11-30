@@ -1,7 +1,7 @@
 /* 돌이 오피스 — 오프라인 캐시
    status.json·페이지는 네트워크 우선(항상 최신), 이미지·아이콘은 캐시 우선. */
 
-var CACHE = "dori-office-v1";
+var CACHE = "dori-office-v2";
 var SHELL = [
   "./",
   "./index.html",
@@ -55,14 +55,17 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
+  /* 캐시 먼저 주고, 뒤에서 조용히 새 버전으로 갱신 (다음 방문에 반영) */
   e.respondWith(
     caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      var net = fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
-      });
+      }).catch(function () { return hit; });
+      return hit || net;
     })
   );
 });

@@ -40,6 +40,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
+  -webkit-tap-highlight-color:transparent;
   min-height:100dvh;
   background:var(--bg);
   color:var(--ink);
@@ -93,16 +94,13 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-mark{
   width:34px;height:34px;flex:0 0 auto;
-  display:grid;place-items:center;
   border-radius:11px;
   background:linear-gradient(160deg,#9BE2FB 0%,#4FBCEF 100%);
-  color:#fff;
-  font-size:19px;
-  font-weight:800;
-  line-height:1;
-  padding-bottom:1px;
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 5px 12px -6px rgba(60,170,220,.95), inset 0 1px 0 rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 5px 12px -6px rgba(60,170,220,.95);
+  overflow:hidden;
+  display:block;
+  object-fit:cover;
 }
 .brand-text{min-width:0}
 .brand-text h1{
@@ -402,15 +400,16 @@ button{font:inherit;color:inherit}
 .tl-item{
   display:grid;
   grid-template-columns:44px 22px 1fr;
-  align-items:flex-start;
+  align-items:stretch;
   padding-bottom:6px;
 }
 .tl-time{
+  align-self:flex-start;
   font-size:11.5px;font-weight:800;color:var(--ink-2);
   font-variant-numeric:tabular-nums;letter-spacing:-.02em;
   padding-top:13px;
 }
-.tl-rail{position:relative;display:flex;justify-content:center;padding-top:15px}
+.tl-rail{position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:15px}
 .tl-rail::before{
   content:"";position:absolute;top:0;bottom:-6px;left:50%;
   width:1.5px;background:linear-gradient(180deg,#E7DFD0,#EFE8DC);
